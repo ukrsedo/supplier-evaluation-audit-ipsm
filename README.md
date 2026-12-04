@@ -9,3 +9,4 @@
 - `slides/slide-02-transaction-costs.html` — трансакційні витрати, неповні договори, moral hazard та оцінювання постачальників
 - `slides/slide-03-supplier-cycle.html` — цикл SRM
 - `slides/slide-04-supplier-performance-pyramid.html` — піраміда управління якістю роботи постачальників
+- `slides/slide-05-supplier-performance-cycle.html` — цикл управління якістю роботи постачальників (адаптація слайда 31)
