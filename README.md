@@ -11,3 +11,5 @@
 - `slides/slide-04-supplier-performance-pyramid.html` — піраміда управління якістю роботи постачальників
 - `slides/slide-05-supplier-performance-cycle.html` — цикл управління якістю роботи постачальників (адаптація слайда 31)
 - `slides/slide-06-supplier-performance-metrics.html` — стандартизовані показники результативності та вправа з типами постачальників
+- `slides/slide-08-public-procurement-supplier-evaluation.html` — вправа з вибору KPI для публічних закупівель (оновлена версія)
+- `slides/slide-09-supplier-performance-assessment-card.html` — інтерактивна картка оцінки постачальника для чотирьох груп
