@@ -143,9 +143,10 @@ tfoot .warning{color:var(--coral)}tfoot .ok{color:#13734B}
 </main>
 <script>
 let activeGroup=1;
+const loadedGroups=new Set([1]);
 const $=(q,root=document)=>root.querySelector(q);
 function panel(){return $('#panel-'+activeGroup)}
-function switchGroup(n){activeGroup=n;for(let i=1;i<=4;i++){const active=i===n;$('#tab-'+i).setAttribute('aria-selected',active);$('#panel-'+i).hidden=!active}loadGroup(n)}
+function switchGroup(n){activeGroup=n;for(let i=1;i<=4;i++){const active=i===n;$('#tab-'+i).setAttribute('aria-selected',active);$('#panel-'+i).hidden=!active}if(!loadedGroups.has(n)){loadGroup(n);loadedGroups.add(n)}}
 function rows(){return [...panel().querySelectorAll('[data-rows] tr')]}
 function recalc(){const p=panel();let weights=0,total=0,scored=0;rows().forEach(row=>{const w=Number($('.weight',row).value)||0;const raw=$('.points',row).value;const points=raw===''?null:Number(raw);weights+=w;const val=points===null?null:w*points/100;$('.score-cell',row).textContent=val===null?'—':val.toFixed(1);if(val!==null){total+=val;scored++}});const wt=$('#weight-total',p);wt.textContent=weights+'%';wt.className=weights===100?'ok':'warning';$('#score-total',p).textContent=scored?total.toFixed(1):'—';}
 function addRow(){const tr=document.createElement('tr');tr.innerHTML='<td><input aria-label="Критерій" list="criteria-options" placeholder="Назва критерію"></td><td><textarea aria-label="Міра / джерело" placeholder="Показник, шкала або джерело даних"></textarea></td><td><input class="number weight" type="number" min="0" max="100" step="1" value="0" aria-label="Вага, відсотків"></td><td><input class="number points" type="number" min="0" max="100" step="1" placeholder="—" aria-label="Бал від 0 до 100"></td><td class="score-cell">—</td><td><textarea aria-label="Активності для покращення" placeholder="Дія, відповідальний, строк"></textarea></td><td><button class="danger" type="button" onclick="removeRow(this)" aria-label="Видалити критерій">Видалити</button></td>'; $('[data-rows]',panel()).append(tr);recalc()}
