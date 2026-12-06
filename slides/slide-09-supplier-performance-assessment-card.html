@@ -156,6 +156,7 @@ function setSync(message,error=false){$sync.textContent=message;$sync.classList.
 function apiReady(){return Boolean(API_BASE&&SESSION_ID)}
 if(!apiReady())setSync('Спільну Zoom-сесію ще не підключено. Після підключення всі групи бачитимуть збережені результати в цій самій сторінці.',true);
 document.querySelectorAll('.save-button').forEach(b=>b.disabled=!apiReady());
+document.querySelectorAll('[role="tabpanel"] .status').forEach(s=>{s.textContent=apiReady()?'Готова до введення й збереження для всіх груп':'Сесія не підключена';});
 function panel(){return $('#panel-'+activeGroup)}
 function switchGroup(n){activeGroup=n;for(let i=1;i<=4;i++){const active=i===n;$('#tab-'+i).setAttribute('aria-selected',active);$('#panel-'+i).hidden=!active}recalc()}
 function rows(){return [...panel().querySelectorAll('[data-rows] tr')]}
