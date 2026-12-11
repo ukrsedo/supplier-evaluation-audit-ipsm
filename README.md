@@ -12,7 +12,7 @@
 - `slides/slide-05-supplier-performance-cycle.html` — цикл управління результативністю постачальників
 - `slides/slide-06-supplier-performance-metrics.html` — типові показники результативності та вправа
 - `slides/slide-08-public-procurement-supplier-evaluation.html` — вправа з вибору KPI для публічних закупівель
-- `slides/slide-09-supplier-performance-assessment-card.html` — інтерактивна картка оцінки для чотирьох Zoom-груп
+- `slides/slide-09-supplier-performance-assessment-card.html` — інтерактивна картка оцінки для чотирьох Zoom-груп: група обирається зі списку, результати всіх груп показані разом; результат можна видалити окремо для кожної групи
 - `slides/slide-10-iso-9001-2026-supplier-evaluation.html` — ISO 9001:2026 та оцінювання постачальників
 - `slides/slide-11-supplier-audit.html` — умови договору аудиту та спільна вправа чотирьох Zoom-груп
 
