@@ -169,7 +169,7 @@ const $sync=$('#sync-status');
 function setSync(message,error=false){$sync.textContent=message;$sync.classList.toggle('error',error)}
 function apiReady(){return Boolean(API_BASE)}
 document.querySelectorAll('.save-button').forEach(b=>b.disabled=!apiReady());
-document.querySelectorAll('[role="tabpanel"] .status').forEach(s=>{s.textContent='Готова до введення й збереження для всіх груп';});
+document.querySelectorAll('[id^="panel-"] .status').forEach(s=>{s.textContent='Готова до введення й збереження для всіх груп';});
 function panel(){return $('#panel-'+activeGroup)}
 function switchGroup(n){activeGroup=Number(n);$('#group-select').value=String(activeGroup);for(let i=1;i<=4;i++)$('#panel-'+i).hidden=i!==activeGroup;recalc()}
 $('#group-select').addEventListener('change',e=>switchGroup(e.target.value));
@@ -211,7 +211,7 @@ async function refreshResults(){
  try{const r=await fetch(API_BASE+'/api/results',{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const payload=await r.json();renderResults(payload.groups||[]);setSync('Онлайн-сесія активна. Результати оновлюються для всіх груп.')}
  catch(e){setSync('Немає зв’язку зі спільною сесією. Сторінка повторить підключення автоматично.',true)}
 }
-document.addEventListener('input',e=>{if(e.target.closest('[role="tabpanel"]')){recalc();$('.status',panel()).textContent='Є незбережені зміни'}});document.addEventListener('change',e=>{if(e.target.matches('[data-field="type"]'))recalc()});
+document.addEventListener('input',e=>{if(e.target.closest('[id^="panel-"]')){recalc();$('.status',panel()).textContent='Є незбережені зміни'}});document.addEventListener('change',e=>{if(e.target.matches('[data-field="type"]'))recalc()});
 recalc();
 if(apiReady()){setSync('Підключаюся до спільної сесії…');refreshResults();setInterval(refreshResults,4000)}
 
