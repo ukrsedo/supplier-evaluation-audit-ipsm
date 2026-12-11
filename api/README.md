@@ -3,8 +3,8 @@
 Cloudflare Worker `supplier-evaluation-sync` зберігає групові результати в D1. Слайд 9 і слайд 11 мають окремі ключі дошки, щоб їхні відповіді не перезаписували одна одну.
 
 - Слайд 9: `slide-09-shared` — `GET /api/results`, `PUT /api/groups/1..4` і `DELETE /api/groups/1..4`.
-- Слайд 11: `slide-11-audit` — `GET /api/boards/slide-11-audit/results`, `PUT /api/boards/slide-11-audit/groups/1..4` і `DELETE /api/boards/slide-11-audit/groups/1..4`.
-- На слайді 9 групу обирають зі списку, а всі результати видно разом. Для видалення натисніть «Видалити результат» у потрібній групі та підтвердьте дію.
+- Слайд 12: `slide-11-audit` (ідентифікатор дошки збережено, щоб не втратити наявні відповіді) — `GET /api/boards/slide-11-audit/results`, `PUT /api/boards/slide-11-audit/groups/1..4` і `DELETE /api/boards/slide-11-audit/groups/1..4`.
+- На слайді 9 групу обирають зі списку, а всі результати видно разом. На слайдах 9 і 12 результат групи можна видалити кнопкою «Видалити результат» після підтвердження.
 - Слайд опитує дошку кожні 4 секунди. Усі учасники бачать спільні оновлення.
 - D1: база `supplier-evaluation-sync`, таблиця `supplier_evaluation_results`, binding `DB`.
 - Дозволене джерело запитів: `https://ukrsedo.github.io`.
