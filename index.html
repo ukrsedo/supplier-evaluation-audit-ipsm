@@ -68,7 +68,7 @@ document.getElementById('prev').addEventListener('click',()=>showSlide(current-1
 document.getElementById('next').addEventListener('click',()=>showSlide(current+1));
 document.getElementById('fullscreen').addEventListener('click',toggleFullscreen);
 document.addEventListener('keydown',navigateKey);
-frame.addEventListener('load',()=>{try{frame.contentWindow.addEventListener('keydown',navigateKey)}catch(_){}});
+frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;if(doc&&!doc.getElementById('deck-nav-cleanup')){const style=doc.createElement('style');style.id='deck-nav-cleanup';style.textContent='a.nav{display:none!important}';doc.head.appendChild(style)}frame.contentWindow.addEventListener('keydown',navigateKey)}catch(_){}});
 const requested=Number.parseInt(location.hash.slice(1),10);
 showSlide(Number.isFinite(requested)?requested-1:0,false);
 </script>
