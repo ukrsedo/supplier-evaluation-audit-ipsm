@@ -19,14 +19,29 @@
 .counter{background:#151927b8;color:#fff;padding:7px 12px;border-radius:20px;pointer-events:none;font-size:13px;text-align:center}
 .progress{position:absolute;left:0;bottom:0;height:4px;background:var(--coral);transition:width .2s;z-index:9}
 @media(max-width:600px){#stage{width:100vw;height:56.25vw}.controls{inset:auto 8px 8px}.controls button{min-width:38px;height:36px;padding:4px 10px}.counter{font-size:12px}}
+
+.controls{position:absolute;z-index:20;inset:auto 1.3% 1.2%;display:flex;justify-content:flex-start;align-items:center;pointer-events:none;color:#fff;font-size:13px}
+.control-side{display:flex;align-items:center;gap:6px;pointer-events:auto;background:rgba(46,54,82,.96);padding:5px 8px;border-radius:999px;box-shadow:0 2px 8px #0003}
+.controls button,.fullscreen-nav button{pointer-events:auto;background:#00A1D8;border:1px solid rgba(255,255,255,.45);color:#fff;padding:7px 12px;font-size:18px;line-height:1;cursor:pointer;border-radius:999px;min-width:38px;height:36px}
+.controls button:hover,.fullscreen-nav button:hover{background:#2E3652}
+.counter{background:transparent;color:#fff;padding:0 4px;border-radius:0;pointer-events:none;font-size:13px;text-align:center;min-width:48px}
+.fullscreen-trigger{position:absolute;left:12px;top:12px;z-index:40;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.42);border-radius:7px;background:#2E3652;color:#fff;font:600 14px Arial,Helvetica,sans-serif;cursor:pointer;box-shadow:0 2px 8px #0003}
+.fullscreen-trigger:hover{background:#00A1D8}
+.fullscreen-trigger:focus-visible,.fullscreen-nav button:focus-visible{outline:3px solid #EF5355;outline-offset:2px}
+#stage:fullscreen{width:100vw;height:100vh;box-shadow:none}
+.fullscreen-nav{display:none;position:absolute;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);align-items:center;gap:10px;padding:7px 10px;border-radius:999px;background:rgba(46,54,82,.96);color:#fff;z-index:30}
+#stage:fullscreen .fullscreen-nav{display:flex}
+#stage:fullscreen .controls,#stage:fullscreen .fullscreen-trigger{display:none}
+.fullscreen-counter{min-width:62px;text-align:center;font:700 14px Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:600px){.controls{inset:auto 8px 8px}.controls button,.fullscreen-nav button{min-width:38px;height:36px;padding:4px 10px}.counter{font-size:12px}.fullscreen-trigger{left:8px;top:8px;min-height:36px}.fullscreen-nav{bottom:max(8px,env(safe-area-inset-bottom));gap:6px;padding:5px 7px}}
 </style>
 </head>
 <body>
 <main id="presentation" aria-label="Презентація: оцінка та аудит постачальників">
 <div id="stage"><iframe id="slide-frame" title="Слайд презентації" allow="fullscreen"></iframe><div class="progress" id="progress"></div>
 <nav class="controls" aria-label="Навігація слайдами">
-<div class="control-side"><button id="prev" type="button" aria-label="Попередній слайд" title="Попередній слайд (←)">←</button><span class="counter" id="counter" aria-live="polite"></span><button id="next" type="button" aria-label="Наступний слайд" title="Наступний слайд (→)">→</button><button id="fullscreen" type="button" aria-label="Повноекранний режим" title="Повноекранний режим (F)">⛶</button></div>
-</nav></div>
+<div class="control-side"><button id="prev" type="button" aria-label="Попередній слайд" title="Попередній слайд (←)">←</button><span class="counter" id="counter" aria-live="polite"></span><button id="next" type="button" aria-label="Наступний слайд" title="Наступний слайд (→)">→</button></div>
+</nav><button id="fullscreen" class="fullscreen-trigger" type="button" aria-label="Увімкнути повноекранний режим" title="На весь екран">⛶ На весь екран</button><div class="fullscreen-nav" aria-label="Керування слайдами в повноекранному режимі"><button id="fsPrev" type="button" aria-label="Попередній слайд" title="Попередній слайд">←</button><span id="fsCounter" class="fullscreen-counter">1 / 11</span><button id="fsNext" type="button" aria-label="Наступний слайд" title="Наступний слайд">→</button></div></div>
 </main>
 <script>
 const slideFiles=[
@@ -46,11 +61,14 @@ const frame=document.getElementById('slide-frame');
 const counter=document.getElementById('counter');
 const progress=document.getElementById('progress');
 const stage=document.getElementById('stage');
+const fullscreenButton=document.getElementById('fullscreen');
+const fsCounter=document.getElementById('fsCounter');
 let current=0;
 function showSlide(index,updateHash=true){
   current=(index+slideFiles.length)%slideFiles.length;
   frame.src=slideFiles[current];
   counter.textContent=`${current+1} / ${slideFiles.length}`;
+  fsCounter.textContent=`${current+1} / ${slideFiles.length}`;
   progress.style.width=`${(current+1)/slideFiles.length*100}%`;
   if(updateHash)history.replaceState(null,'',`#${current+1}`);
 }
@@ -63,14 +81,21 @@ function navigateKey(e){if(editableTarget(e.target))return false;
   if(e.key.toLowerCase()==='f'){e.preventDefault();toggleFullscreen();return true}
   return false;
 }
-function toggleFullscreen(){if(!document.fullscreenElement){stage.requestFullscreen?.()}else{document.exitFullscreen?.()}}
+function fullscreenActive(){return document.fullscreenElement===stage||document.webkitFullscreenElement===stage}
+function syncFullscreenButton(){const on=fullscreenActive();fullscreenButton.textContent=on?'⛶ Згорнути':'⛶ На весь екран';fullscreenButton.setAttribute('aria-label',on?'Вийти з повноекранного режиму':'Увімкнути повноекранний режим');fullscreenButton.title=on?'Вийти з повного екрана':'На весь екран'}
+async function toggleFullscreen(){try{if(fullscreenActive()){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}else{const request=stage.requestFullscreen||stage.webkitRequestFullscreen;if(request)await request.call(stage)}}catch(_){fullscreenButton.title='Повноекранний режим недоступний у цьому браузері'}}
 document.getElementById('prev').addEventListener('click',()=>showSlide(current-1));
 document.getElementById('next').addEventListener('click',()=>showSlide(current+1));
-document.getElementById('fullscreen').addEventListener('click',toggleFullscreen);
+fullscreenButton.addEventListener('click',toggleFullscreen);
+document.getElementById('fsPrev').addEventListener('click',()=>showSlide(current-1));
+document.getElementById('fsNext').addEventListener('click',()=>showSlide(current+1));
+document.addEventListener('fullscreenchange',syncFullscreenButton);
+document.addEventListener('webkitfullscreenchange',syncFullscreenButton);
 document.addEventListener('keydown',navigateKey);
 frame.addEventListener('load',()=>{try{const doc=frame.contentDocument;if(doc&&!doc.getElementById('deck-nav-cleanup')){const style=doc.createElement('style');style.id='deck-nav-cleanup';style.textContent='a.nav{display:none!important}';doc.head.appendChild(style)}frame.contentWindow.addEventListener('keydown',navigateKey)}catch(_){}});
 const requested=Number.parseInt(location.hash.slice(1),10);
 showSlide(Number.isFinite(requested)?requested-1:0,false);
+syncFullscreenButton();
 </script>
 </body>
 </html>
