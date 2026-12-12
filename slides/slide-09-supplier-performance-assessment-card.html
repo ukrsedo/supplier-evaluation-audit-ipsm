@@ -15,7 +15,7 @@ h1{font-size:clamp(25px,2.25vw,36px);line-height:1.1;color:var(--navy);margin:0 
 .tabs button[aria-selected="true"]{background:#FCEBEC;border-bottom-color:var(--coral);color:var(--navy)}
 .meta{display:grid;grid-template-columns:1.1fr 1.5fr .9fr;gap:12px;margin-bottom:1%}
 .field{background:#F7F8FA;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:7px;padding:8px 11px;min-width:0}
-.field label{display:block;font-size:clamp(11px,.85vw,14px);font-weight:700;color:var(--muted);margin-bottom:4px}
+.field label{display:block;font-size:clamp(11px,.85vw,14px);font-weight:700;color:var(--muted);margin-bottom:4px}.cpv-help{display:block;margin-top:5px;font-size:clamp(10px,.72vw,12px);color:#086A9F;text-decoration:underline}
 input,select,textarea{font:inherit;color:var(--ink);border:1px solid #BFC6D2;border-radius:5px;background:#fff;padding:7px 8px;min-width:0;width:100%}
 .meta input,.meta select{font-size:clamp(13px,1vw,16px);height:36px}
 .table-wrap{overflow:auto;border:1px solid var(--line);border-radius:7px}
@@ -69,7 +69,7 @@ tfoot td{font-size:clamp(14px,1.05vw,17px)}
 <section id="panel-1" role="region" aria-label="Форма оцінки групи 1" >
 <div class="meta">
 <div class="field"><label for="supplier-1">Постачальник</label><input id="supplier-1" data-field="supplier" placeholder="Введіть назву постачальника"></div>
-<div class="field"><label for="cpv-1">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-1" data-field="cpv" list="cpv-options" placeholder="Оберіть зі списку або введіть код і назву"></div>
+<div class="field"><label for="cpv-1">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-1" data-field="cpv" placeholder="Введіть код і назву категорії"><a class="cpv-help" href="https://radnuk.com.ua/poshuk-dk-021-2015/" target="_blank" rel="noopener">Знайти код у базі CPV (ДК 021:2015)</a></div>
 <div class="field"><label for="type-1">Тип оцінки</label><select id="type-1" data-field="type"><option>Поточна річна оцінка</option></select></div>
 </div>
 <div class="table-wrap"><table>
@@ -89,7 +89,7 @@ tfoot td{font-size:clamp(14px,1.05vw,17px)}
 </section><section id="panel-2" role="region" aria-label="Форма оцінки групи 2" hidden>
 <div class="meta">
 <div class="field"><label for="supplier-2">Постачальник</label><input id="supplier-2" data-field="supplier" placeholder="Введіть назву постачальника"></div>
-<div class="field"><label for="cpv-2">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-2" data-field="cpv" list="cpv-options" placeholder="Оберіть зі списку або введіть код і назву"></div>
+<div class="field"><label for="cpv-2">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-2" data-field="cpv" placeholder="Введіть код і назву категорії"><a class="cpv-help" href="https://radnuk.com.ua/poshuk-dk-021-2015/" target="_blank" rel="noopener">Знайти код у базі CPV (ДК 021:2015)</a></div>
 <div class="field"><label for="type-2">Тип оцінки</label><select id="type-2" data-field="type"><option>Поточна річна оцінка</option></select></div>
 </div>
 <div class="table-wrap"><table>
@@ -109,7 +109,7 @@ tfoot td{font-size:clamp(14px,1.05vw,17px)}
 </section><section id="panel-3" role="region" aria-label="Форма оцінки групи 3" hidden>
 <div class="meta">
 <div class="field"><label for="supplier-3">Постачальник</label><input id="supplier-3" data-field="supplier" placeholder="Введіть назву постачальника"></div>
-<div class="field"><label for="cpv-3">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-3" data-field="cpv" list="cpv-options" placeholder="Оберіть зі списку або введіть код і назву"></div>
+<div class="field"><label for="cpv-3">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-3" data-field="cpv" placeholder="Введіть код і назву категорії"><a class="cpv-help" href="https://radnuk.com.ua/poshuk-dk-021-2015/" target="_blank" rel="noopener">Знайти код у базі CPV (ДК 021:2015)</a></div>
 <div class="field"><label for="type-3">Тип оцінки</label><select id="type-3" data-field="type"><option>Поточна річна оцінка</option></select></div>
 </div>
 <div class="table-wrap"><table>
@@ -129,7 +129,7 @@ tfoot td{font-size:clamp(14px,1.05vw,17px)}
 </section><section id="panel-4" role="region" aria-label="Форма оцінки групи 4" hidden>
 <div class="meta">
 <div class="field"><label for="supplier-4">Постачальник</label><input id="supplier-4" data-field="supplier" placeholder="Введіть назву постачальника"></div>
-<div class="field"><label for="cpv-4">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-4" data-field="cpv" list="cpv-options" placeholder="Оберіть зі списку або введіть код і назву"></div>
+<div class="field"><label for="cpv-4">Категорія закупівлі · CPV (ДК 021:2015)</label><input id="cpv-4" data-field="cpv" placeholder="Введіть код і назву категорії"><a class="cpv-help" href="https://radnuk.com.ua/poshuk-dk-021-2015/" target="_blank" rel="noopener">Знайти код у базі CPV (ДК 021:2015)</a></div>
 <div class="field"><label for="type-4">Тип оцінки</label><select id="type-4" data-field="type"><option>Поточна річна оцінка</option></select></div>
 </div>
 <div class="table-wrap"><table>
@@ -148,14 +148,7 @@ tfoot td{font-size:clamp(14px,1.05vw,17px)}
 <p class="guidance"><b>Шкала:</b> 0 — зобов’язання не виконано або доказів немає; 1 — суттєво нижче вимоги; 2 — нижче цілі; 3 — ціль виконано; 4 — ціль перевищено; 5 — значно перевищено, ефект підтверджено. Для кількісного KPI наперед задайте межі балів; для якісного — приклади спостережуваної поведінки як доказ. <b>Формула:</b> вага (%) × бал ÷ 5. Наприклад, вага 40% і бал 4 дають 32 зважені бали. Активність має містити дію, відповідального та строк.</p>
 </section>
 <section class="group-results"><h2>Результати всіх груп</h2><p class="results-note">Після збереження тут з’явиться результат кожної групи; усі учасники тренінгу бачитимуть оновлення.</p><div class="results-list" data-results></div></section>
-<datalist id="cpv-options">
-<option value="30190000-7 — Офісне устаткування та приладдя різне"></option>
-<option value="30200000-1 — Комп’ютерне обладнання та приладдя"></option>
-<option value="48000000-8 — Пакети програмного забезпечення та інформаційні системи"></option>
-<option value="72000000-5 — Послуги у сфері інформаційних технологій: консультування, розробка програмного забезпечення, мережі та підтримка"></option>
-<option value="60000000-8 — Транспортні послуги (крім транспортування відходів)"></option>
-<option value="Введіть код ДК 021:2015 і назву категорії вручну"></option>
-</datalist>
+
 <datalist id="criteria-options">
 <option value="Якість"></option><option value="Надійність поставок"></option><option value="Дотримання SLA"></option><option value="Задоволеність замовника"></option><option value="Комунікація та реагування"></option><option value="Ресурси й експертиза у виконанні"></option><option value="Інноваційність"></option><option value="Додаткова цінність співпраці"></option><option value="Ціна та комерційні умови"></option><option value="Докази виконання та звітність"></option>
 </datalist>
