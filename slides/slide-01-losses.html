@@ -92,8 +92,6 @@ body{overflow:auto}.deck{margin:auto;flex:none}.slide.active{display:block}.nav{
 .performance-panel{padding:.32em .5em}
 .performance-heading{margin-bottom:.18em}
 .performance-heading>span{font-size:clamp(9px,.62vw,10px)}
-/* Keep the supplier-evaluation label readable at presentation scale. */
-.performance-heading>span{font-size:clamp(16px,1.25vw,20px);letter-spacing:.02em}
 .performance-heading h4{font-size:clamp(15px,1.15vw,18px)}
 .performance-table{font-size:clamp(11px,.78vw,12.5px);line-height:1.04}
 .performance-table thead th{font-size:clamp(10px,.68vw,11px)}
@@ -118,3 +116,7 @@ body{overflow:auto}.deck{margin:auto;flex:none}.slide.active{display:block}.nav{
 <tr><th>Зростання вартості володіння <span>(TCO)</span></th><td>Обліковувати сервіс, ремонт і простої обладнання протягом строку договору.</td><td>Виявляти, коли низька тендерна ціна нівелюється дорогим обслуговуванням.</td></tr>
 <tr><th>Зловживання змінами <span>(Scope/Price Creep)</span></th><td>Проводити щоквартальні огляди виконання (QBR) і фіксувати факти та зміни.</td><td>Відхиляти необґрунтовані додаткові угоди або перегляд ціни.</td></tr>
 </tbody></table></div></section><p class="small">Джерела: <a href="https://www.apqc.org/resources/benchmarking/open-standards-benchmarking/measures/total-cost-perform-process-group-5" target="_blank">APQC, показник 103998</a> · <a href="https://ccm.institute/research/publications/details/the-roi-of-contracting-excellence-2026" target="_blank">WorldCC, The ROI of Contracting Excellence 2026</a> · <a href="https://pubdocs.worldbank.org/en/531561507743080555/Contract-Management-Guidance2017.pdf" target="_blank">World Bank, Contract Management Guidance</a>.</p></div><div class="footer"><span>IPSM | ОЦІНКА ПОСТАЧАЛЬНИКІВ</span><span>02</span></div></section></main><a class="nav prev" href="slide-00-title.html">← Попередній</a><a class="nav next" href="slide-02-transaction-costs.html">Наступний →</a></body></html>
+/* Increase table text on slide 2 for presentation-scale readability. */
+.performance-table{font-size:clamp(15px,1.08vw,17px);line-height:1.16}
+.performance-table thead th{font-size:clamp(13px,.95vw,15px);line-height:1.12}
+@media(max-width:800px){.performance-table{font-size:clamp(12px,1.1vw,14px)}}
