@@ -50,7 +50,11 @@
 .fullscreen-nav button{height:36px;min-width:42px;border-radius:999px;background:#00A1D8;border:1px solid rgba(255,255,255,.45);color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 12px}
 .fullscreen-nav button:hover{background:#2E3652}
 .fullscreen-counter{min-width:62px;text-align:center;font:700 14px Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
-@media(max-width:600px){.controls{inset:auto 8px 8px}.controls button,.fullscreen-nav button{min-width:38px;height:36px;padding:4px 10px}.counter{font-size:12px}.fullscreen-trigger{left:8px;top:8px;min-height:36px}.fullscreen-nav{bottom:max(8px,env(safe-area-inset-bottom));gap:6px;padding:5px 7px}}</style>
+@media(max-width:600px){.controls{inset:auto 8px 8px}.controls button,.fullscreen-nav button{min-width:38px;height:36px;padding:4px 10px}.counter{font-size:12px}.fullscreen-trigger{left:8px;top:8px;min-height:36px}.fullscreen-nav{bottom:max(8px,env(safe-area-inset-bottom));gap:6px;padding:5px 7px}}
+/* Ensure slide controls remain legible over both light and dark slides. */
+.controls{z-index:30!important}
+.controls button{background:#2E3652!important;border-color:#2E3652!important;color:#fff!important;box-shadow:0 2px 8px #0003}
+</style>
 </head>
 <body>
 <main id="presentation" aria-label="Презентація: оцінка та аудит постачальників">
@@ -59,7 +63,7 @@
 <script>
 const slideFiles=[
   'slides/slide-00-title.html',
-  'slides/slide-01-losses.html?v=b83f025429f0ba75bd1301d52919a5c75d4b2e6d',
+  'slides/slide-01-losses.html?v=a6e08dd734d61094342b636b344ee15d507514f8',
   'slides/slide-02-transaction-costs.html?v=c82a5d0e12dddbd3e72b5730de94ca5658450cb5',
   'slides/slide-03-supplier-cycle.html',
   'slides/slide-04-supplier-performance-pyramid.html',
