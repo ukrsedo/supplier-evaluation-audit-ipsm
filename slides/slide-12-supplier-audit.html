@@ -14,6 +14,7 @@ h1{font-size:clamp(25px,2.02vw,34px);line-height:1.08;color:var(--navy);margin:0
 .pane[hidden]{display:none!important}.pane{height:66%;min-height:0}
 .type-panel{height:100%;overflow:auto}.types-intro{font-size:clamp(12px,.85vw,14px);line-height:1.2;margin:0 0 7px;color:var(--muted)}
 .audit-types{width:100%;border-collapse:collapse;table-layout:fixed}.audit-types th,.audit-types td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:7px 8px;font-size:clamp(12px,.83vw,14px);line-height:1.2}.audit-types th{background:var(--pale);color:var(--navy);font-size:clamp(11px,.76vw,13px);text-transform:uppercase;letter-spacing:.03em}.audit-types th:first-child,.audit-types td:first-child{width:24%;font-weight:700;color:var(--navy)}.audit-types th:nth-child(2),.audit-types td:nth-child(2){width:30%}
+.audit-types th,.audit-types td{font-size:clamp(14px,1.02vw,16px);line-height:1.24;padding:9px 8px}.audit-types th{font-size:clamp(12px,.88vw,14px)}
 @media(max-width:780px){.type-panel{height:auto;overflow:visible}.audit-types th,.audit-types td{font-size:13px;padding:7px 5px}}
 .cols{display:grid;grid-template-columns:1.22fr .78fr;gap:1.1%;height:100%}
 .panel{border:1px solid var(--line);border-top:6px solid var(--blue);border-radius:8px;padding:1.35% 1.55%;background:#fff;min-height:0;overflow:hidden}
@@ -85,11 +86,11 @@ h2{font-size:clamp(20px,1.45vw,24px)}
 <h2>Тип аудиту визначає, які докази збирати</h2>
 <p class="types-intro">Це практичні типи за предметом і приводом аудиту. Один аудит може поєднувати кілька типів, якщо це виправдано ризиком і договором.</p>
 <table class="audit-types"><thead><tr><th>Тип аудиту</th><th>Коли проводити</th><th>Що перевіряти</th></tr></thead><tbody>
-<tr><td>Ціновий і витрат</td><td>Є змінні ціни, відшкодовувані витрати або сумнів у правильності рахунків.</td><td>Ціни й тарифи за договором, рахунки, обсяги, підтвердні документи, знижки та погоджені коригування.</td></tr>
+<tr><td>Ціновий аудит і аудит витрат</td><td>Є змінні ціни, відшкодовувані витрати або сумнів у правильності рахунків.</td><td>Ціни й тарифи за договором, рахунки, обсяги, підтвердні документи, знижки та погоджені коригування.</td></tr>
 <tr><td>Договірний</td><td>Потрібно підтвердити виконання конкретних умов або розібрати повторні порушення.</td><td>Поставлені обсяги й результати, строки, SLA, звітність, додаткові угоди, приймання, рахунки та виконання коригувальних дій.</td></tr>
 <tr><td>Плановий аудит виробництва / процесу</td><td>Регулярно для критичних або ризикових товарів і виробничих процесів.</td><td>Контроль якості, простежуваність партій, випробування й калібрування, компетентність персоналу, заміну матеріалів, контроль субпідрядників.</td></tr>
 <tr><td>Аудит якості поставки / послуги</td><td>Є дефекти, скарги, пропуски строків або невиконання показників послуги.</td><td>Вибірку партій і акти приймання, дефекти й переробки, OTIF для поставок, журнали заявок і фактичні строки SLA для послуг.</td></tr>
-<tr><td>Позаплановий (emergency / for-cause)</td><td>Серйозний інцидент, критичний дефект, підозра на підміну або різке погіршення результатів.</td><td>Конкретний інцидент, партію чи процес; збереження доказів, негайне стримування наслідків, першопричину та план виправлення.</td></tr>
+<tr><td>Позаплановий (невідкладний / за інцидентом)</td><td>Серйозний інцидент, критичний дефект, підозра на підміну або різке погіршення результатів.</td><td>Конкретний інцидент, партію чи процес; збереження доказів, негайне стримування наслідків, першопричину та план виправлення.</td></tr>
 <tr><td>Повторний аудит коригувальних дій</td><td>Після погодженого плану виправлення або для закриття суттєвої невідповідності.</td><td>Докази виконання дій і перевірка їхньої ефективності; чи не повторюється проблема в наступних поставках.</td></tr>
 </tbody></table>
 <p class="note"><b>Вибір для замовника:</b> зафіксуйте предмет і межі аудиту в договорі. Не проводьте повний аудит виробництва, якщо перевірити потрібно лише рахунок або конкретну невідповідність.</p>
